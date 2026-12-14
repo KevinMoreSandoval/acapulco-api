@@ -3,6 +3,8 @@
 
 Despliegue de producción: [Spring Boot en Vercel con Container Runtime](PRODUCTION.md).
 
+Primera publicación: [guía paso a paso de Vercel y Neon para ambos proyectos](GUIA_VERCEL.md).
+
 API REST para consultar análisis de laboratorio, condiciones, indicaciones e
 interpretaciones, y administrar tipos de análisis, usuarios y roles.
 
