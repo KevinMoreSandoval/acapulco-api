@@ -1,0 +1,7 @@
+package com.adarksolutions.acapulco_indications.audit;
+
+public enum AuditAction {
+    CREATE, UPDATE, DELETE, ARCHIVE, RESTORE, PUBLISH, UNPUBLISH,
+    ASSIGN_ROLE, REVOKE_ROLE, UPDATE_PERMISSIONS,
+    INITIALIZE_SECURITY, MIGRATE_ROLES, SET_PASSWORD
+}

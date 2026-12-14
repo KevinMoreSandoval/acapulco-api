@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "container",
+  "env": {
+    "SPRING_PROFILES_ACTIVE": "prod",
+    "PORT": "8080"
+  }
+}

@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+.idea
+.vercel
+.env
+.env.*
+target
+src/test
+*.log
+*.hprof
+HELP.md
