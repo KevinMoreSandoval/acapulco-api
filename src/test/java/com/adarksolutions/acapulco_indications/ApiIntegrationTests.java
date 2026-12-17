@@ -215,14 +215,15 @@ class ApiIntegrationTests {
                 "{\"name\":\"Otro análisis\",\"analysisTypeId\":" + typeId + "}");
         String field = resource.substring(0, resource.length() - 1);
         String path = "/laboratory-analyses/" + analysisId + "/" + resource;
-        String oversized = "{\"" + field + "\":\"" + "x".repeat(158) + "\",\"displayOrder\":0}";
+        String oversized = "{\"" + field + "\":\"" + "x".repeat(251) + "\",\"displayOrder\":0}";
         assertThat(send("POST", path, oversized).statusCode()).isEqualTo(400);
-        String body = "{\"" + field + "\":\"" + "x".repeat(157) + "\",\"displayOrder\":1}";
+        String body = "{\"" + field + "\":\"" + "x".repeat(250) + "\",\"displayOrder\":1}";
         String detailId = create(path, body);
         assertThat(send("GET", path + "/" + detailId, null).statusCode()).isEqualTo(200);
         assertThat(send("GET", "/laboratory-analyses/" + otherId + "/" + resource + "/" + detailId,
                 null).statusCode()).isEqualTo(404);
         assertThat(send("PUT", path + "/" + detailId, body).statusCode()).isEqualTo(200);
+        assertThat(send("PUT", path + "/" + detailId, oversized).statusCode()).isEqualTo(400);
         assertThat(send("GET", path, null).statusCode()).isEqualTo(200);
         assertThat(send("GET", "/laboratory-analyses/" + UUID.randomUUID() + "/" + resource, null).statusCode()).isEqualTo(404);
         assertThat(send("DELETE", "/laboratory-analyses/" + analysisId, null).statusCode()).isEqualTo(204);
