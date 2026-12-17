@@ -5,5 +5,5 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 
-public record LaboratoryAnalysisConditionRequest(@NotBlank @Size(max = 157) String condition,
+public record LaboratoryAnalysisConditionRequest(@NotBlank @Size(max = 250) String condition,
             @NotNull @PositiveOrZero Integer displayOrder) {}
